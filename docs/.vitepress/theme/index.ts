@@ -7,8 +7,10 @@ import { createMermaidRenderer } from "vitepress-mermaid-renderer";
 
 import FileGraph from "vitepress-plugin-filegraph/client";
 import GeoTrace from "vitepress-plugin-geotrace/client";
+import VPSwiper from "@cssnr/vitepress-swiper";
 
 import "@catppuccin/vitepress/theme/frappe/green.css";
+import "@cssnr/vitepress-swiper/style.css";
 import "vitepress-plugin-filegraph/style.css";
 import "vitepress-plugin-geotrace/style.css";
 
@@ -53,5 +55,6 @@ export default {
   enhanceApp({ app }) {
     app.component("FileGraph", FileGraph);
     app.component("GeoTrace", GeoTrace);
+    app.component("VPSwiper", VPSwiper);
   }
 } satisfies Theme;

@@ -8,7 +8,7 @@
   "workbench.colorTheme": "Dracula Theme Soft",
   "workbench.tree.enableStickyScroll": true,
 
-  "cSpell.language": "fr",
+  "cSpell.language": "en",
 
   "markdownlint.config": {
     "MD025": { "enabled": false }

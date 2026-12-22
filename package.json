@@ -42,6 +42,7 @@
   },
   "dependencies": {
     "@catppuccin/vitepress": "^0.1.4",
+    "@cssnr/vitepress-swiper": "^0.3.1",
     "@tmcw/togeojson": "^7.1.4",
     "@xmldom/xmldom": "^0.9.12",
     "fast-glob": "^3.3.3",

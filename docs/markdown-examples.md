@@ -1,6 +1,6 @@
 # Markdown Extension Examples
 
-This page demonstrates some of the built-in markdown extensions provided by VitePress.
+This page demonstrates VitePress markdown extensions and plugins.
 
 ## Mermaid rendering
 
@@ -10,6 +10,43 @@ Using [`vitepress-mermaid-renderer`](https://github.com/sametcn99/vitepress-merm
 flowchart TD
   Start --> Stop
 ```
+
+## Geo traces
+
+Demo of the `vitepress-plugin-geotrace` plugin, displaying a GeoJSON trace
+from `public/traces/example.geojson`.
+
+:::geo
+src: /traces/example.geojson
+fullscreenLabel: "Full Screen"
+downloadLabel: "Download"
+:::
+
+## Image galleries with Swiper
+
+[`@cssnr/vitepress-swiper`](https://github.com/cssnr/vitepress-swiper) adds a `<VPSwiper>` component for image galleries and slideshows.
+
+```vue
+<VPSwiper
+  :slides="[
+    'https://swiperjs.com/demos/images/nature-1.jpg',
+    'https://swiperjs.com/demos/images/nature-2.jpg',
+    'https://swiperjs.com/demos/images/nature-3.jpg'
+  ]"
+  :pagination="{ type: 'fraction' }"
+  :mousewheel="false"
+/>
+```
+
+<VPSwiper
+  :slides="[
+    'https://swiperjs.com/demos/images/nature-1.jpg',
+    'https://swiperjs.com/demos/images/nature-2.jpg',
+    'https://swiperjs.com/demos/images/nature-3.jpg',
+  ]"
+  :pagination="{ type: 'fraction' }"
+  :mousewheel="false"
+/>
 
 ## Syntax Highlighting
 
