@@ -1,55 +1,72 @@
 {
   "name": "digital-garden-starter",
   "version": "1.0.0",
-  "description": "🌱 Fork this seed and grow your own digital garden of ideas.",
   "private": true,
-  "type": "module",
-  "directories": {
-    "doc": "docs"
+  "description": "🌱 Fork this seed and grow your own digital garden of ideas.",
+  "keywords": [
+    "digital-garden",
+    "starter",
+    "template"
+  ],
+  "homepage": "https://github.com/Naedri/digital-garden-starter#readme",
+  "bugs": {
+    "url": "https://github.com/Naedri/digital-garden-starter/issues"
   },
-  "scripts": {
-    "generate:graph": "node scripts/generate-graph",
-    "generate:history": "node scripts/generate-history",
-    "generate:tags": "node scripts/generate-tags",
-    "generate": "npm run generate:history && npm run generate:tags && npm run generate:graph",
-    "predev": "npm run generate:tags && npm run generate:graph && npm run format",
-    "dev": "vitepress dev docs",
-    "prebuild": "npm run generate:tags && npm run generate:graph && npm run format",
-    "build": "vitepress build docs",
-    "preview": "vitepress preview docs",
-    "test": "npm run test:size && npm run test:link",
-    "test:size": "size-limit",
-    "test:link": "lychee vitepress/**/*.md --base ./vitepress/public",
-    "format": "prettier --write .",
-    "format-check": "prettier --check ."
-  },
+  "license": "MIT",
+  "author": "Adrien JALLAIS",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Naedri/digital-garden-starter.git"
   },
-  "keywords": [
-    "digital-garden",
-    "template",
-    "starter"
-  ],
-  "author": "Adrien JALLAIS",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/Naedri/digital-garden-starter/issues"
+  "directories": {
+    "doc": "docs"
   },
-  "homepage": "https://github.com/Naedri/digital-garden-starter#readme",
-  "devDependencies": {
-    "@size-limit/file": "^12.0.1",
-    "prettier": "^3.8.1",
-    "size-limit": "^12.0.1",
-    "vitepress": "^2.0.0-alpha.16",
-    "vitepress-sidebar": "^1.33.1"
+  "type": "module",
+  "scripts": {
+    "generate:graph": "node scripts/generate-graph",
+    "generate:history": "node scripts/generate-history",
+    "generate:tags": "node scripts/generate-tags",
+    "generate": "pnpm run generate:history && pnpm run generate:tags && pnpm run generate:graph",
+    "predev": "pnpm run generate:tags && pnpm run generate:graph && pnpm run format",
+    "dev": "vitepress dev docs",
+    "prebuild": "pnpm run generate:tags && pnpm run generate:graph && pnpm run format",
+    "build": "vitepress build docs",
+    "build:history": "node scripts/generate-history && pnpm run fix-titles && oxfmt --write ./docs/_generated/history.md && git reset && git add ./docs/_generated/history.md && git commit -m \"docs: history \"",
+    "preview": "vitepress preview docs",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint . --fix",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "fix-titles": "node scripts/fix-titles.mjs",
+    "prepare": "simple-git-hooks"
   },
   "dependencies": {
-    "@catppuccin/vitepress": "^0.1.2",
+    "@catppuccin/vitepress": "^0.1.4",
     "fast-glob": "^3.3.3",
-    "force-graph": "^1.51.4",
+    "force-graph": "^1.52.1",
     "gray-matter": "^4.0.3",
-    "vitepress-mermaid-renderer": "^1.1.23"
-  }
+    "vitepress-mermaid-renderer": "^1.2.3"
+  },
+  "devDependencies": {
+    "lint-staged": "^15.5.2",
+    "oxfmt": "^0.83.0",
+    "oxlint": "1.98.0",
+    "simple-git-hooks": "^2.14.0",
+    "vitepress": "^2.0.0-alpha.21",
+    "vitepress-sidebar": "^1.41.0"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged",
+    "pre-push": "pnpm run format:check && pnpm run lint"
+  },
+  "lint-staged": {
+    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue}": [
+      "oxfmt --write",
+      "oxlint --fix"
+    ],
+    "*.{md,json,css,html,yml,yaml}": [
+      "oxfmt --write"
+    ]
+  },
+  "packageManager": "pnpm@12.16.1+sha512.091d1dee7927575661b25dab3c2ae31cafc1c54d6b71ed6a6600cf0c1cb10434a447eae14015f1b23e2e6bedeed79df94a932e2164d2832280dce3fb32f656d1"
 }

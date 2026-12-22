@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error"
+  },
+  "plugins": ["typescript", "vue"],
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "globals": {
+    "describe": "readonly",
+    "it": "readonly",
+    "expect": "readonly"
+  },
+  "ignorePatterns": [
+    "docs/.vitepress/cache",
+    "docs/.vitepress/dist",
+    "docs/_generated",
+    "node_modules"
+  ]
+}

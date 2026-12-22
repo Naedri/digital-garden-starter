@@ -2,8 +2,6 @@
   "editor.codeActionsOnSave": {
     "source.fixAll": "always"
   },
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.formatOnSave": true,
 
   "terminal.integrated.defaultProfile.windows": "Command Prompt",
 
