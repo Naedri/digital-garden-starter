@@ -1,3 +1,5 @@
 allowBuilds:
   esbuild: true
   simple-git-hooks: true
+minimumReleaseAgeExclude:
+  - vitepress-plugin-filegraph@1.0.0

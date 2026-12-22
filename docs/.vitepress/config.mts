@@ -1,8 +1,10 @@
-import { defineConfig } from "vitepress";
+import { defineConfig, type UserConfig } from "vitepress";
 import { withSidebar } from "vitepress-sidebar";
+import { fileGraphPlugin } from "vitepress-plugin-filegraph/markdown";
+import { geoTracePlugin } from "vitepress-plugin-geotrace";
 
 // https://vitepress.dev/reference/site-config
-const vitePressOptions = {
+const vitePressOptions: UserConfig = {
   title: "My Awesome Project",
   description: "A VitePress Site",
   lang: "en",
@@ -14,6 +16,13 @@ const vitePressOptions = {
     "_templates/**",
     ".obsidian/**"
   ],
+  vite: {
+    ssr: {
+      // The plugins import client APIs from "vitepress"; bundle them so Vite
+      // resolves them against the client entry instead of the Node one.
+      noExternal: ["vitepress-plugin-filegraph", "vitepress-plugin-geotrace"]
+    }
+  },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     logo: "/logo.svg",
@@ -51,6 +60,10 @@ const vitePressOptions = {
     }
   },
   markdown: {
+    config(md) {
+      fileGraphPlugin(md);
+      geoTracePlugin(md, { srcRoot: "./docs/public" });
+    },
     theme: {
       light: "catppuccin-latte",
       dark: "catppuccin-frappe"

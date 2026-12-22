@@ -4,6 +4,8 @@ title: Mindmap
 
 # {{ $frontmatter.title }}
 
-<ClientOnly>
-  <Graph />
-</ClientOnly>
+:::graph
+src: /graph.json
+height: 500
+fullscreenLabel: "Full Screen"
+:::

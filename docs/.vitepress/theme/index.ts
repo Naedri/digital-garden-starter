@@ -5,9 +5,12 @@ import DefaultTheme from "vitepress/theme";
 import { useData } from "vitepress";
 import { createMermaidRenderer } from "vitepress-mermaid-renderer";
 
-import "@catppuccin/vitepress/theme/frappe/green.css";
+import FileGraph from "vitepress-plugin-filegraph/client";
+import GeoTrace from "vitepress-plugin-geotrace/client";
 
-import Graph from "./components/Graph.vue";
+import "@catppuccin/vitepress/theme/frappe/green.css";
+import "vitepress-plugin-filegraph/style.css";
+import "vitepress-plugin-geotrace/style.css";
 
 export default {
   extends: DefaultTheme,
@@ -48,6 +51,7 @@ export default {
     });
   },
   enhanceApp({ app }) {
-    app.component("Graph", Graph);
+    app.component("FileGraph", FileGraph);
+    app.component("GeoTrace", GeoTrace);
   }
 } satisfies Theme;
