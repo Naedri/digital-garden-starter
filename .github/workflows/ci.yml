@@ -1,5 +1,4 @@
-# CI : formatage, lint et build à chaque push ou pull request sur main.
-# Ne publie rien et ne touche ni npm ni GitHub Releases.
+# CI: formatting, linting, and building on every push or pull request to the main branch.
 name: CI
 
 on:
@@ -20,4 +19,5 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run format:check
       - run: pnpm run lint
+      - run: pnpm run check:type
       - run: pnpm run build
