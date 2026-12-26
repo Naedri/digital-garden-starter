@@ -62,7 +62,8 @@ const vitePressOptions: UserConfig = {
   },
   markdown: {
     config(md) {
-      fileGraphPlugin(md);
+      // VitePress 1.6.4 bundles older MarkdownIt declarations than the plugin's types.
+      fileGraphPlugin(md as unknown as Parameters<typeof fileGraphPlugin>[0]);
       geoTracePlugin(md, { srcRoot: "./docs/public" });
     },
     theme: {
