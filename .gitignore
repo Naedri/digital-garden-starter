@@ -11,6 +11,9 @@ docs/public/graph.json
 
 # Node dependencies
 node_modules
+.DS_Store
+*.log
+dist
 
 # Obsidian
 docs/.obsidian/*
