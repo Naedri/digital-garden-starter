@@ -2,6 +2,7 @@ import { defineConfig, type UserConfig } from "vitepress";
 import { withSidebar } from "vitepress-sidebar";
 import { fileGraphPlugin } from "vitepress-plugin-filegraph/markdown";
 import { geoTracePlugin } from "vitepress-plugin-geotrace";
+import alucard from "vitepress-theme-dracula/shiki/alucard.json" with { type: "json" };
 
 // https://vitepress.dev/reference/site-config
 const vitePressOptions: UserConfig = {
@@ -65,13 +66,18 @@ const vitePressOptions: UserConfig = {
       geoTracePlugin(md, { srcRoot: "./docs/public" });
     },
     theme: {
-      light: "catppuccin-latte",
-      dark: "catppuccin-frappe"
+      light: {
+        ...alucard,
+        type: "light" as const,
+        settings: alucard.tokenColors
+      },
+      dark: "dracula"
     },
     toc: { level: [2, 3] }
   },
   lastUpdated: true,
   head: [
+    ["meta", { name: "color-scheme", content: "light dark" }],
     ["link", { rel: "icon", href: "/logo.svg", type: "image/svg+xml" }],
     [
       "meta",

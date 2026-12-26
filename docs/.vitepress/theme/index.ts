@@ -9,7 +9,9 @@ import FileGraph from "vitepress-plugin-filegraph/client";
 import GeoTrace from "vitepress-plugin-geotrace/client";
 import VPSwiper from "@cssnr/vitepress-swiper";
 
-import "@catppuccin/vitepress/theme/frappe/green.css";
+import "vitepress-theme-dracula/theme/common.css";
+import "vitepress-theme-dracula/theme/alucard.css";
+import "vitepress-theme-dracula/theme/dracula.css";
 import "@cssnr/vitepress-swiper/style.css";
 import "vitepress-plugin-filegraph/style.css";
 import "vitepress-plugin-geotrace/style.css";
