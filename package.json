@@ -52,7 +52,7 @@
     "vitepress-mermaid-renderer": "^1.3.0",
     "vitepress-plugin-filegraph": "^1.0.0",
     "vitepress-plugin-geotrace": "^1.3.2",
-    "vitepress-theme-dracula": "^1.0.0"
+    "vitepress-theme-dracula": "^1.0.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
