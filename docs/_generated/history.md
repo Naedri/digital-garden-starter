@@ -2,11 +2,11 @@
 title: History
 ---
 
-# {{ $frontmatter.title }}
+# History
 
-:::details 2026 - W12 (1)
+:::details 2026 - W52 (1)
 
-- 2026-03-16
+- 2026-12-22
   - [markdown-examples](/markdown-examples)
 
 :::
