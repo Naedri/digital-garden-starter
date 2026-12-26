@@ -41,7 +41,7 @@ const vitePressOptions: UserConfig = {
     ],
 
     footer: {
-      copyright: "ISC License"
+      copyright: "License MIT"
     },
 
     search: {
