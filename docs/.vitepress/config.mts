@@ -10,7 +10,7 @@ const vitePressOptions: UserConfig = {
   description: "A VitePress Site",
   lang: "en",
   cleanUrls: true,
-  base: "/",
+  base: process.env.BASE_PATH ?? "/",
   srcExclude: [
     //
     "_guidelines/**",
