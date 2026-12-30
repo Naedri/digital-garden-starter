@@ -69,7 +69,7 @@ const getPage = (list) => `---
 title: History
 ---
 
-# {{ $frontmatter.title }}
+# History
 
 ${list}
 `;
